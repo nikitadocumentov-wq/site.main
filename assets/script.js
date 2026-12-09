@@ -884,3 +884,25 @@
   document.addEventListener('mouseover',onHover);
   document.addEventListener('touchstart',onHover,{passive:true});
 })();
+/* Согласие на cookies: GA4 Consent Mode. Выбор хранится в localStorage "dg_consent" (all / necessary) */
+(function(){
+  function get(){try{return localStorage.getItem('dg_consent')}catch(e){return null}}
+  function set(v){try{localStorage.setItem('dg_consent',v)}catch(e){}}
+  function apply(v){var g=v==='all'?'granted':'denied';
+    if(typeof gtag==='function')gtag('consent','update',{analytics_storage:g,ad_storage:g,ad_user_data:g,ad_personalization:g});}
+  function show(){
+    var old=document.querySelector('.ck');if(old)old.remove();
+    var d=document.createElement('div');d.className='ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Настройки cookies');
+    d.innerHTML='<b>Мы используем cookies</b>Необходимые cookies нужны для работы сайта. Аналитические и рекламные включаем только с вашего согласия. Подробнее — в <a href="/politika.html">политике конфиденциальности и cookies</a>.'+
+      '<div class="ck-btns"><button type="button" class="ck-yes">Принять все</button><button type="button" class="ck-no">Только необходимые</button></div>';
+    document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});
+    function done(v){set(v);apply(v);d.classList.remove('on');setTimeout(function(){d.remove()},350);}
+    d.querySelector('.ck-yes').onclick=function(){done('all')};
+    d.querySelector('.ck-no').onclick=function(){done('necessary')};
+  }
+  function init(){
+    if(!get())show();
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.cookie-settings');if(a){e.preventDefault();show();}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

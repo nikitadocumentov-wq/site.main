@@ -11,6 +11,8 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var dgC=null;try{dgC=localStorage.getItem("dg_consent")}catch(e){}
+  gtag("consent","default",{analytics_storage:dgC==="all"?"granted":"denied",ad_storage:dgC==="all"?"granted":"denied",ad_user_data:dgC==="all"?"granted":"denied",ad_personalization:dgC==="all"?"granted":"denied"});
   gtag("js", new Date());
   gtag("config", "G-F064305QY1");
 </script>
@@ -150,6 +152,7 @@
           <a href="https://t.me/documenti_ge" target="_blank" rel="noopener">Telegram</a>
           <a href="https://wa.me/995591339448" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://instagram.com/documenti.ge" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://t.me/documenti_channel" target="_blank" rel="noopener">Telegram-канал</a>
           <a href="https://documenti.ge" target="_blank" rel="noopener">documenti.ge</a>
         </div>
         <div>
@@ -160,7 +163,7 @@
     </div>
     <div class="ft-bot">
       <small>Информация на сайте носит ознакомительный характер и не является индивидуальной юридической консультацией. Правила госорганов Грузии могут меняться; окончательное решение о выдаче документов и статусов принимает уполномоченный государственный орган.</small>
-      <span class="cp"><a href="/politika.html">Политика конфиденциальности</a> · © 2026 Documenti.ge</span>
+      <span class="cp"><a href="/politika.html">Политика конфиденциальности</a> · <a href="#" class="cookie-settings">Настройки cookies</a> · © 2026 Documenti.ge</span>
     </div>
   </div>
 </footer>
