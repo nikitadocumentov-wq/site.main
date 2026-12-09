@@ -910,3 +910,7 @@ a.gcard.vnzh-item:hover .g-more{gap:11px}
 .ck-yes{background:var(--red);color:#fff;border-color:var(--red)!important}
 .ck-no{background:transparent;color:var(--text)}
 @media(max-width:760px){.ck{bottom:calc(84px + env(safe-area-inset-bottom));left:12px;right:12px}}
+
+/* реквизиты на странице «Компания» — приглушённо */
+.legal-info{padding:0 0 40px}
+.legal-info p{font-size:12px;font-weight:500;color:#B5B09A;text-align:center;letter-spacing:.01em}
